@@ -1,0 +1,19 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+version = '1.0.0'
+group = 'com.example.horsemen'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories {
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+neoForge {
+    version = '21.1.77'
+    runs { client { client() } }
+    mods { fourhorsemen { sourceSet sourceSets.main } }
+}
+dependencies {
+    implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.7.3'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
